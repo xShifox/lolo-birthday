@@ -589,48 +589,18 @@ img{max-width:100%;display:block;}
   margin:44px auto 10px;padding:0;border:0;background:transparent;cursor:pointer;
   perspective:900px;animation:envFloat 3.2s ease-in-out infinite;
 }
-.env-body,.env-pocket,.env-flap{position:absolute;left:0;right:0;display:block;pointer-events:none;}
-.env-body{
-  inset:0;border-radius:8px;border:1px solid rgba(255,255,255,.35);
-  background:linear-gradient(150deg,#4a1874 0%,#2b0d49 55%,#1d0834 100%);
-  box-shadow:0 22px 50px rgba(8,2,18,.6),0 0 30px rgba(236,72,153,.2),inset 0 1px 0 rgba(255,255,255,.35);
-}
-/* closed bottom pocket: a clean V fold */
-.env-pocket{
-  left:0;right:0;bottom:0;height:62%;z-index:2;
-  background:linear-gradient(160deg,#6b21a8 0%,#3d1166 70%,#2b0d49 100%);
-  clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
-  border-radius:0 0 8px 8px;
-}
-.env-pocket::after{
-  content:"";position:absolute;left:0;right:0;top:0;height:100%;
-  background:linear-gradient(180deg,rgba(25,9,43,.9),transparent 55%);
-  clip-path:polygon(0 0,50% 62%,100% 0,100% 12%,50% 74%,0 12%);
-}
-/* upper flap: triangle folded down */
-.env-flap{
-  left:0;right:0;top:0;height:60%;z-index:3;transform-origin:top center;
-  background:linear-gradient(155deg,#ff6ba6 0%,#ec4899 42%,#a21caf 100%);
-  clip-path:polygon(0 0,100% 0,50% 100%);
-  transition:transform 1s var(--ease);
-  filter:drop-shadow(0 6px 10px rgba(8,2,18,.35));
-}
-.env-seal{
-  position:absolute;left:50%;top:56%;z-index:4;transform:translate(-50%,-50%);
-  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.2rem;
-  background:radial-gradient(circle at 35% 30%,var(--pink),#9d174d 78%);
-  border:1px solid rgba(255,255,255,.55);
-  box-shadow:0 6px 16px rgba(8,2,18,.5),inset 0 1px 2px rgba(255,255,255,.7),0 0 22px rgba(236,72,153,.45);
-  animation:sealPulse 2.6s ease-in-out infinite;
-}
+.env-svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 18px 30px rgba(8,2,18,.6));}
+.env-flap{transform-origin:150px 2px;transition:transform 1s var(--ease);}
+.env-seal{transform-origin:150px 116px;animation:envSealPulse 2.6s ease-in-out infinite;}
+@keyframes envSealPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.12);}}
 .env-hint{
   position:absolute;left:0;right:0;bottom:-38px;text-align:center;white-space:nowrap;
   font-family:var(--font-script);font-size:1.25rem;color:var(--blush);
   text-shadow:0 0 20px rgba(236,72,153,.6);
 }
-.envelope:hover .env-flap{transform:rotateX(-12deg);}
+.envelope:hover .env-flap{transform:rotateX(-14deg);}
 .envelope.opened .env-flap{transform:rotateX(180deg);}
-.envelope.opened .env-seal{transform:translate(-50%,-50%) scale(0) rotate(180deg);opacity:0;}
+.envelope.opened .env-seal{transform:scale(0) rotate(180deg);opacity:0;}
 .envelope.opened{animation:none;opacity:0;transform:scale(1.15) translateY(-30px);pointer-events:none;transition:opacity .8s ease,transform .8s var(--ease);}
 @keyframes envFloat{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-11px) rotate(2deg);}}
 
@@ -863,6 +833,18 @@ body.readable .hero-sub{font-size:1.1rem;line-height:1.9;}
 .editor-actions{padding:14px 20px calc(18px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.12);display:flex;gap:10px;flex-wrap:wrap;}
 .btn-save{flex:1;min-width:150px;padding:13px;border:0;border-radius:12px;cursor:pointer;font-weight:800;font-size:.85rem;color:#fff;background:linear-gradient(135deg,var(--rose),var(--purple));box-shadow:0 8px 24px rgba(236,72,153,.35);}
 .btn-ghost{padding:13px 14px;border-radius:12px;border:1px solid var(--stroke);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:.8rem;}
+
+/* ============================================================
+   14b. FLICKER FIX — Chrome can paint a white frame when compositing
+   backdrop-filter layers or animated text filters during scroll.
+   The design keeps solid/gradient surfaces, so these are unnecessary.
+   ============================================================ */
+*,*::before,*::after{
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+.gradient-text{filter:none !important;}
+.letter-shine,.note-card::after{display:none !important;}
 
 /* ============================================================
    15. VIDEO-INSPIRED MOMENTS — countdown, cute stickers, heart finale
@@ -1283,10 +1265,21 @@ body.readable .hero-sub{font-size:1.1rem;line-height:1.9;}
           <span class="letter-float lf3" aria-hidden="true">💕</span>
           <span class="letter-float lf4" aria-hidden="true">✨</span>
           <button class="envelope" id="envelope" type="button" aria-label="tap to open your letter 💗">
-            <span class="env-body"></span>
-            <span class="env-pocket"></span>
-            <span class="env-flap"></span>
-            <span class="env-seal">💗</span>
+            <svg class="env-svg" viewBox="0 0 300 200" aria-hidden="true">
+              <defs>
+                <linearGradient id="envBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a1874"/><stop offset="1" stop-color="#1d0834"/></linearGradient>
+                <linearGradient id="envPocket" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b2bb0"/><stop offset="1" stop-color="#38115f"/></linearGradient>
+                <linearGradient id="envFlap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6ba6"/><stop offset="1" stop-color="#c026d3"/></linearGradient>
+                <radialGradient id="envSeal"><stop offset="0" stop-color="#ff8fbd"/><stop offset="1" stop-color="#9d174d"/></radialGradient>
+              </defs>
+              <rect x="1" y="1" width="298" height="198" rx="9" fill="url(#envBg)" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+              <path d="M2 60 L150 128 L298 60 L298 190 Q298 199 289 199 L11 199 Q2 199 2 190 Z" fill="url(#envPocket)"/>
+              <path d="M2 60 L150 128 L2 199 Z" fill="rgba(25,9,43,.35)"/>
+              <path d="M298 60 L150 128 L298 199 Z" fill="rgba(25,9,43,.28)"/>
+              <g class="env-flap"><path d="M2 2 L298 2 L150 118 Z" fill="url(#envFlap)"/></g>
+              <circle class="env-seal" cx="150" cy="116" r="25" fill="url(#envSeal)" stroke="rgba(255,255,255,.6)" stroke-width="2"/>
+              <text x="150" y="124" text-anchor="middle" font-size="22">💗</text>
+            </svg>
             <span class="env-hint">tap to open your letter 💗</span>
           </button>
           <article class="letter-card reveal" id="letter-card">
