@@ -872,37 +872,27 @@ body.readable .hero-sub{font-size:1.1rem;line-height:1.9;}
   filter:drop-shadow(0 0 26px rgba(236,72,153,.65));
 }
 .cd-word.heart-word{font-size:1rem;display:grid;place-items:center;}
-.cd-heart{position:relative;width:clamp(170px,48vw,300px);height:clamp(170px,48vw,300px);margin:0 auto;}
+.cd-heart{position:relative;width:clamp(170px,48vw,290px);height:clamp(170px,48vw,290px);margin:0 auto;}
 .cd-heart-svg{width:100%;height:100%;overflow:visible;animation:heartBeat3 1.9s ease-in-out infinite;transform-origin:50% 55%;}
-.cd-eye{transform-box:fill-box;transform-origin:center;animation:cdBlink 4.2s infinite;}
-.cd-brow{transform-box:fill-box;transform-origin:center;animation:cdBrow 2.8s ease-in-out infinite;}
-.cd-crown{position:absolute;left:50%;top:-8%;transform:translateX(-50%);font-size:clamp(1.6rem,5vw,2.6rem);filter:drop-shadow(0 0 14px rgba(253,224,71,.9));animation:cdCrown 2.6s ease-in-out infinite;}
-.cd-bubble{
-  position:absolute;left:50%;bottom:-14%;transform:translateX(-50%) translateY(10px) scale(.7) rotate(-3deg);
-  padding:8px 16px;border-radius:999px;white-space:nowrap;
-  font-family:var(--font-ui);font-size:clamp(.72rem,2.6vw,1rem);font-weight:700;color:#4a1060;
-  background:linear-gradient(135deg,#fff,#ffe4f3);
-  border:1px solid rgba(255,255,255,.9);
-  box-shadow:0 10px 26px rgba(8,2,18,.45),inset 0 1px 0 #fff;
-  opacity:0;animation:cdBubbleIn .7s .35s cubic-bezier(.34,1.56,.64,1) forwards,cdBubbleFloat 3.4s 1.1s ease-in-out infinite;
+.cd-heart-glow{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(236,72,153,.45),rgba(192,132,252,.14) 45%,transparent 70%);filter:blur(16px);animation:cdGlow 2.4s ease-in-out infinite alternate;}
+.cd-heart-halo{
+  position:absolute;inset:-9%;border-radius:50%;pointer-events:none;
+  border:1px solid rgba(251,207,232,.5);
+  box-shadow:0 0 24px rgba(236,72,153,.3),inset 0 0 24px rgba(192,132,252,.2);
+  animation:cdHaloSpin 16s linear infinite;
 }
-.cd-bubble::after{content:"";position:absolute;left:50%;top:-7px;width:12px;height:12px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:2px;}
-.cd-heart-glow{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(236,72,153,.5),rgba(192,132,252,.18) 45%,transparent 70%);filter:blur(14px);animation:cdGlow 2.2s ease-in-out infinite alternate;}
-.cd-heart-shine{position:absolute;inset:0;border-radius:50%;pointer-events:none;overflow:hidden;opacity:.75;}
-.cd-heart-shine::after{content:"";position:absolute;top:-60%;left:-60%;width:60%;height:220%;transform:rotate(28deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent);animation:cdShine 3s ease-in-out infinite;}
-.cd-heart-spark{position:absolute;font-size:1.1rem;color:#fff;filter:drop-shadow(0 0 8px var(--pink));animation:cdSpark 2.6s ease-in-out infinite;}
-.cd-heart-spark.s1{left:-4%;top:26%;}
-.cd-heart-spark.s2{right:-2%;top:48%;animation-delay:.8s;}
-.cd-heart-spark.s3{left:18%;bottom:-2%;animation-delay:1.5s;}
-@keyframes heartBeat3{0%,100%{transform:scale(1);}13%{transform:scale(1.12);}26%{transform:scale(.98);}40%{transform:scale(1.06);}54%{transform:scale(1);}}
-@keyframes cdGlow{from{transform:scale(.85);opacity:.6;}to{transform:scale(1.2);opacity:1;}}
+.cd-heart-halo::before,.cd-heart-halo::after{
+  content:"";position:absolute;top:50%;width:7px;height:7px;border-radius:50%;
+  background:#fff;box-shadow:0 0 14px 3px var(--pink);transform:translateY(-50%);
+}
+.cd-heart-halo::before{left:-4px;}
+.cd-heart-halo::after{right:-4px;background:var(--blush);box-shadow:0 0 14px 3px var(--lilac);}
+.cd-heart-shine{position:absolute;inset:0;border-radius:50%;pointer-events:none;overflow:hidden;opacity:.8;}
+.cd-heart-shine::after{content:"";position:absolute;top:-60%;left:-60%;width:60%;height:220%;transform:rotate(28deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);animation:cdShine 3.6s ease-in-out infinite;}
+@keyframes heartBeat3{0%,100%{transform:scale(1);}13%{transform:scale(1.1);}26%{transform:scale(.98);}40%{transform:scale(1.04);}54%{transform:scale(1);}}
+@keyframes cdGlow{from{transform:scale(.85);opacity:.6;}to{transform:scale(1.15);opacity:1;}}
 @keyframes cdShine{0%,20%{left:-70%;}55%,100%{left:130%;}}
-@keyframes cdSpark{0%,100%{opacity:0;transform:translateY(6px) scale(.6) rotate(-20deg);}45%{opacity:1;transform:translateY(-10px) scale(1.15) rotate(15deg);}}
-@keyframes cdBlink{0%,92%,100%{transform:scaleY(1);}95%{transform:scaleY(.12);}}
-@keyframes cdBrow{0%,100%{transform:translateY(0) rotate(0);}50%{transform:translateY(-2px) rotate(5deg);}}
-@keyframes cdCrown{0%,100%{transform:translateX(-50%) translateY(0) rotate(-8deg);}50%{transform:translateX(-50%) translateY(-8px) rotate(8deg);}}
-@keyframes cdBubbleIn{to{opacity:1;transform:translateX(-50%) translateY(0) scale(1) rotate(-3deg);}}
-@keyframes cdBubbleFloat{0%,100%{transform:translateX(-50%) translateY(0) rotate(-3deg);}50%{transform:translateX(-50%) translateY(-6px) rotate(2deg);}}
+@keyframes cdHaloSpin{to{transform:rotate(360deg);}}
 @keyframes cdPop{from{opacity:0;transform:scale(.5) rotate(-8deg);filter:blur(12px);}to{opacity:1;transform:scale(1) rotate(0);filter:blur(0);}}
 .cd-sub{font-family:var(--font-script);font-size:clamp(1.2rem,4.5vw,1.8rem);color:var(--blush);margin:16px 0 0;opacity:.9;}
 .cd-progress{position:absolute;left:28px;right:28px;bottom:calc(32px + env(safe-area-inset-bottom,0px));height:2px;z-index:3;background:rgba(255,255,255,.15);border-radius:2px;overflow:hidden;}
@@ -2503,20 +2493,10 @@ const AudioEngine = (() => {
         <path d="M100 150c32-22 54-46 54-72 0-26-19-42-40-42-11 0-14 7-14 15 0-8-3-15-14-15-21 0-40 16-40 42 0 26 22 50 54 72z" fill="url(#cdH3)"/>
         <ellipse cx="76" cy="68" rx="12" ry="18" fill="#fff" opacity=".65" transform="rotate(-28 76 68)"/>
         <circle cx="66" cy="58" r="5" fill="#fff" opacity=".8"/>
-        <g class="cd-brow"><path d="M68 84 q10 -7 20 -1" stroke="#7a1240" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M112 83 q10 -6 20 1" stroke="#7a1240" stroke-width="3" fill="none" stroke-linecap="round"/></g>
-        <ellipse class="cd-eye" cx="78" cy="98" rx="5" ry="8" fill="#4a0d2e"/>
-        <ellipse class="cd-eye" cx="122" cy="98" rx="5" ry="8" fill="#4a0d2e"/>
-        <circle cx="80" cy="95" r="2" fill="#fff" opacity=".9"/>
-        <circle cx="124" cy="95" r="2" fill="#fff" opacity=".9"/>
-        <path d="M88 116 q12 12 24 0" stroke="#7a1240" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-        <ellipse cx="64" cy="112" rx="7" ry="4" fill="#fff" opacity=".45"/>
-        <ellipse cx="136" cy="112" rx="7" ry="4" fill="#fff" opacity=".45"/>
       </svg>
-      <span class="cd-crown">👑</span>
+      <span class="cd-heart-halo"></span>
       <span class="cd-heart-shine"></span>
-      <span class="cd-heart-spark s1">✦</span><span class="cd-heart-spark s2">✨</span><span class="cd-heart-spark s3">✧</span>
-      <span class="cd-bubble">ok fine... it's yours 😌</span>
-    </div>`, s: 'the queen has spoken 💗', t: 5000, c: 'heart-word' }
+    </div>`, s: 'this one is all yours 💗', t: 5000, c: 'heart-word' }
   ];
   let w = 0, h = 0, dpr = 1, cols = [], raf = 0, idx = 0, timers = [];
 
