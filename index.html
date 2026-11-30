@@ -873,13 +873,17 @@ body.readable .hero-sub{font-size:1.1rem;line-height:1.9;}
 }
 .cd-word.heart-word{font-size:1rem;display:grid;place-items:center;}
 .cd-heart{position:relative;width:clamp(170px,48vw,290px);height:clamp(170px,48vw,290px);margin:0 auto;}
-.cd-heart-svg{width:100%;height:100%;overflow:visible;animation:heartBeat3 1.9s ease-in-out infinite;transform-origin:50% 55%;}
-.cd-heart-glow{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(236,72,153,.45),rgba(192,132,252,.14) 45%,transparent 70%);filter:blur(16px);animation:cdGlow 2.4s ease-in-out infinite alternate;}
-.cd-heart-shine{position:absolute;inset:0;border-radius:50%;pointer-events:none;overflow:hidden;opacity:.8;}
-.cd-heart-shine::after{content:"";position:absolute;top:-60%;left:-60%;width:60%;height:220%;transform:rotate(28deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);animation:cdShine 3.6s ease-in-out infinite;}
-@keyframes heartBeat3{0%,100%{transform:scale(1);}13%{transform:scale(1.1);}26%{transform:scale(.98);}40%{transform:scale(1.04);}54%{transform:scale(1);}}
-@keyframes cdGlow{from{transform:scale(.85);opacity:.6;}to{transform:scale(1.15);opacity:1;}}
-@keyframes cdShine{0%,20%{left:-70%;}55%,100%{left:130%;}}
+.cd-heart-svg{
+  width:100%;height:100%;overflow:visible;transform-origin:50% 55%;
+  animation:heartBeat3 1.9s ease-in-out infinite,heartWobble 4.6s ease-in-out infinite;
+}
+.cd-heart-glow{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(236,72,153,.5),rgba(192,132,252,.16) 45%,transparent 70%);filter:blur(16px);animation:cdGlow 1.9s ease-in-out infinite alternate;}
+.cd-heart-shine{position:absolute;inset:0;border-radius:50%;pointer-events:none;overflow:hidden;opacity:.85;}
+.cd-heart-shine::after{content:"";position:absolute;top:-60%;left:-60%;width:55%;height:220%;transform:rotate(28deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);animation:cdShine 2.6s ease-in-out infinite;}
+@keyframes heartBeat3{0%,100%{transform:scale(1);}12%{transform:scale(1.12);}24%{transform:scale(.97);}36%{transform:scale(1.06);}50%{transform:scale(1);}}
+@keyframes heartWobble{0%,100%{translate:0 0;}25%{translate:0 -6px;}50%{translate:0 0;}75%{translate:0 -3px;}}
+@keyframes cdGlow{from{transform:scale(.88);opacity:.65;}to{transform:scale(1.2);opacity:1;}}
+@keyframes cdShine{0%,18%{left:-70%;}50%,100%{left:130%;}}
 @keyframes cdPop{from{opacity:0;transform:scale(.5) rotate(-8deg);filter:blur(12px);}to{opacity:1;transform:scale(1) rotate(0);filter:blur(0);}}
 .cd-sub{font-family:var(--font-script);font-size:clamp(1.2rem,4.5vw,1.8rem);color:var(--blush);margin:16px 0 0;opacity:.9;}
 .cd-progress{position:absolute;left:28px;right:28px;bottom:calc(32px + env(safe-area-inset-bottom,0px));height:2px;z-index:3;background:rgba(255,255,255,.15);border-radius:2px;overflow:hidden;}
