@@ -1355,7 +1355,6 @@ body.readable .hero-sub{font-size:1.1rem;line-height:1.9;}
 </div>
 
 <!-- Built-in customizer -->
-<button class="editor-toggle" id="editor-toggle" type="button">✏️ <span>Customize</span></button>
 <aside class="editor-panel" id="editor-panel" inert aria-label="Customize your surprise">
   <div class="editor-head">
     <div><h2>Make it yours 💗</h2><p>Edit anything, then save it straight into index.html</p></div>
@@ -1415,8 +1414,7 @@ body.readable .hero-sub{font-size:1.1rem;line-height:1.9;}
       </select>
       <label for="f-scale" style="margin-top:14px;">Text size <span class="range-value" id="scale-value">100%</span></label>
       <input class="range" id="f-scale" type="range" min="100" max="140" step="5" value="100" />
-      <label class="checkrow"><input id="f-show-editor" type="checkbox" checked /> Show the Customize button on the page</label>
-      <p class="editor-hint">Tip: press <b>E</b> on your keyboard any time to reopen this panel.</p>
+      <p class="editor-hint">Tip: press <b>E</b> on your keyboard any time to open this panel.</p>
     </div>
   </div>
   <div class="editor-actions">
@@ -2258,7 +2256,7 @@ const AudioEngine = (() => {
    choose a readable font, then download a finished index.html.
    ================================================================== */
 (() => {
-  const panel = $('editor-panel'), toggle = $('editor-toggle');
+  const panel = $('editor-panel');
   const state = JSON.parse(JSON.stringify(SURPRISE_CONFIG));
   let toastTimer = 0;
 
@@ -2275,7 +2273,6 @@ const AudioEngine = (() => {
     document.body.classList.toggle('cozy', preset === 'cozy');
     document.body.classList.toggle('readable', preset !== 'dreamy');
     document.documentElement.style.fontSize = (16 * (a.textScale || 1)) + 'px';
-    toggle.classList.toggle('hidden', a.showEditor === false);
   }
   const open = () => { panel.classList.add('open'); panel.removeAttribute('inert'); };
   const close = () => { panel.classList.remove('open'); panel.setAttribute('inert', ''); };
@@ -2316,7 +2313,6 @@ const AudioEngine = (() => {
     $('f-font').value = (state.appearance || {}).fontPreset || 'clear';
     $('f-scale').value = Math.round(((state.appearance || {}).textScale || 1) * 100);
     $('scale-value').textContent = $('f-scale').value + '%';
-    $('f-show-editor').checked = (state.appearance || {}).showEditor !== false;
     $('f-music-url').value = state.musicUrl && !state.musicUrl.startsWith('data:') ? state.musicUrl : '';
     $('music-status').textContent = state.musicUrl
       ? (state.musicUrl.startsWith('data:') ? 'Your uploaded song is embedded ✓' : 'Song: ' + state.musicUrl)
@@ -2340,8 +2336,7 @@ const AudioEngine = (() => {
     document.querySelectorAll('[data-back]').forEach(el => { state.photos[+el.dataset.back].backNote = el.value; });
     state.appearance = {
       fontPreset: $('f-font').value,
-      textScale: (+$('f-scale').value) / 100,
-      showEditor: $('f-show-editor').checked
+      textScale: (+$('f-scale').value) / 100
     };
     Object.keys(state).forEach(k => { SURPRISE_CONFIG[k] = state[k]; });
     applyAppearance();
@@ -2416,7 +2411,7 @@ const AudioEngine = (() => {
     notify('Your personalized index.html is downloading 💗');
   }
 
-  toggle.addEventListener('click', open);
+  // The editor is intentionally hidden — press E to open it.
   $('editor-close').addEventListener('click', close);
   panel.addEventListener('click', (e) => { if (e.target === panel) close(); });
   $('f-scale').addEventListener('input', () => {
@@ -2424,7 +2419,6 @@ const AudioEngine = (() => {
     collect();
   });
   $('f-font').addEventListener('change', collect);
-  $('f-show-editor').addEventListener('change', collect);
   $('f-music').addEventListener('change', (e) => {
     const f = e.target.files[0]; if (!f) return;
     const reader = new FileReader();
